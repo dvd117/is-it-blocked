@@ -9,6 +9,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: saturday
+    # Let a new release settle for a week; security updates skip this wait.
+    cooldown:
+      default-days: 7
     groups:
       # One PR for all security fixes: separate ones each fail the audit gate on the others.
       security:
@@ -54,6 +58,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: saturday
 
     # Majors here are the runtime, and dependabot offers "latest", not
     # "supported". On 2026-09-20 it proposed node:22 -> node:25, CI went green,
